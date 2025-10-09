@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:verdureira/src/auth/TelaLogin.dart';
+import 'package:verdureira/src/auth/home/Tela_inicial.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,10 +15,11 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        primarySwatch: Colors.amber
+        primarySwatch: Colors.green,
+        scaffoldBackgroundColor: Colors.white.withAlpha(190)
       ),
       debugShowCheckedModeBanner: false,
-      home: const TelaLogin(),
+      home: const TelaInicial()
     );
   }
 }
