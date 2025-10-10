@@ -19,7 +19,7 @@ class _TelabaseState extends State<Telabase> {
         controller: controladorPaginas,
         physics: NeverScrollableScrollPhysics(),
         children: [
-          const TelaInicial(),
+          TelaInicial(),
           Container(color: Colors.yellow),
           Container(color: Colors.blue),
           Container(color: Colors.purple),
