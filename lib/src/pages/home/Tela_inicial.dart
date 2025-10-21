@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:verdureira/src/config/CoresCustomizadas.dart';
+import 'package:verdureira/src/pages/home/components/TituloItem.dart';
 import 'package:verdureira/src/pages/home/components/tituloCategorias.dart';
 import 'package:verdureira/src/config/dataApp.dart' as data_app;
-
-
 
 class TelaInicial extends StatefulWidget {
   const TelaInicial({super.key});
@@ -13,8 +12,6 @@ class TelaInicial extends StatefulWidget {
 }
 
 class _TelaInicialState extends State<TelaInicial> {
- 
-
   String categoriaSelecionada = 'Frutas';
 
   @override
@@ -106,7 +103,8 @@ class _TelaInicialState extends State<TelaInicial> {
                     });
                   },
                   categoria: data_app.categorias[index],
-                  selecionado: data_app.categorias[index] == categoriaSelecionada,
+                  selecionado:
+                      data_app.categorias[index] == categoriaSelecionada,
                 );
               },
               separatorBuilder: (_, index) => const SizedBox(width: 10),
@@ -115,6 +113,24 @@ class _TelaInicialState extends State<TelaInicial> {
           ),
 
           //grid
+          Expanded(
+            child: GridView.builder(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              physics: const BouncingScrollPhysics(),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 9 / 11.5,
+              ),
+              itemCount: data_app.itens.length,
+              itemBuilder: (_,index) {
+                return Tituloitem(
+                 item: data_app.itens[index],
+                );
+              },
+            ),
+          ),
         ],
       ),
     );

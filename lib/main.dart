@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:verdureira/src/pages/auth/TelaLogin.dart';
+import 'package:verdureira/src/pages/home/Tela_inicial.dart';
 
 void main() {
   runApp(const MyApp());

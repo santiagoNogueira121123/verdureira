@@ -18,7 +18,7 @@ ItemModelo uva = ItemModelo(
 
 ItemModelo pera = ItemModelo(
   nomeItem: "Pera",
-  imagemUrl: "assets/frutas/pear.png", // troque se for outro arquivo
+  imagemUrl: "assets/frutas/guava.png", 
   preco: 10.0,
   unidadeMedida: "KG",
   descricao: "Peras fresquinhas e maduras.",
