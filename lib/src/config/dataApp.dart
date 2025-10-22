@@ -5,7 +5,8 @@ ItemModelo maca = ItemModelo(
   imagemUrl: "assets/frutas/apple.png",
   preco: 5.5,
   unidadeMedida: "KG",
-  descricao: "Maçã doce e vermelhinha.",
+  descricao:
+      "A melhor maçã da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
 );
 
 ItemModelo uva = ItemModelo(
@@ -13,15 +14,15 @@ ItemModelo uva = ItemModelo(
   imagemUrl: "assets/frutas/grape.png",
   preco: 8.0,
   unidadeMedida: "KG",
-  descricao: "Uvas doces e roxinhas.",
+  descricao: "A melhor uva da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
 );
 
 ItemModelo pera = ItemModelo(
   nomeItem: "Pera",
-  imagemUrl: "assets/frutas/guava.png", 
+  imagemUrl: "assets/frutas/guava.png",
   preco: 10.0,
   unidadeMedida: "KG",
-  descricao: "Peras fresquinhas e maduras.",
+  descricao: "A melhor goiaba da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
 );
 
 ItemModelo kiwi = ItemModelo(
@@ -29,7 +30,7 @@ ItemModelo kiwi = ItemModelo(
   imagemUrl: "assets/frutas/kiwi.png",
   preco: 6.5,
   unidadeMedida: "KG",
-  descricao: "Kiwis docinhos e saborosos.",
+  descricao: "O melhor kiwi da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
 );
 
 ItemModelo manga = ItemModelo(
@@ -37,7 +38,7 @@ ItemModelo manga = ItemModelo(
   imagemUrl: "assets/frutas/mango.png",
   preco: 7.0,
   unidadeMedida: "KG",
-  descricao: "Mangas suculentas e cheias de sabor.",
+  descricao: "A melhor manga da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
 );
 
 ItemModelo mamao = ItemModelo(
@@ -45,22 +46,15 @@ ItemModelo mamao = ItemModelo(
   imagemUrl: "assets/frutas/papaya.png",
   preco: 6.0,
   unidadeMedida: "KG",
-  descricao: "Mamões doces e frescos, prontos para consumo.",
+  descricao: "O melhor mamão da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
 );
 
-List<ItemModelo> itens = [
-  maca,
-  uva,
-  pera,
-  kiwi,
-  manga,
-  mamao,
-];
+List<ItemModelo> itens = [maca, uva, pera, kiwi, manga, mamao];
 
- List<String> categorias = [
-    'Frutas',
-    'Grãos',
-    'Verduras',
-    'Temperos',
-    'Cereais',
-  ];
+List<String> categorias = [
+  'Frutas',
+  'Grãos',
+  'Verduras',
+  'Temperos',
+  'Cereais',
+];
