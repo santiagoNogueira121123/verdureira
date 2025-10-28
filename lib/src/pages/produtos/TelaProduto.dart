@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:verdureira/src/config/CoresCustomizadas.dart';
 import 'package:verdureira/src/models/item_modelo.dart';
+import 'package:verdureira/src/pages/widgtes_comuns/WidgetQuantidade.dart';
 import 'package:verdureira/src/services/ServicosUteis.dart';
 
 class Telaproduto extends StatelessWidget {
@@ -60,11 +61,7 @@ class Telaproduto extends StatelessWidget {
                               ),
                             ),
                           ),
-                          Container(
-                            height: 30,
-                            width: 70,
-                            color: Colors.red,
-                          ),
+                         Widgetquantidade()
                         ],
                       ),
 
@@ -95,7 +92,7 @@ class Telaproduto extends StatelessWidget {
 
                       // Botão "Adicionar ao carrinho"
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 20), // 🔼 Subi o botão
+                        padding: const EdgeInsets.only(bottom: 20), 
                         child: SizedBox(
                           height: 55,
                           child: ElevatedButton.icon(
@@ -131,10 +128,10 @@ class Telaproduto extends StatelessWidget {
             ],
           ),
 
-          // Botão de voltar (flutuante, mais bonito)
+          // Botão de voltar
           Positioned(
             left: 12,
-            top: 35, // 🔼 ligeiramente mais alto
+            top: 35, 
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white.withOpacity(0.9),
