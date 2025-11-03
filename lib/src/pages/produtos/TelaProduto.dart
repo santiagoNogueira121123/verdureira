@@ -4,11 +4,19 @@ import 'package:verdureira/src/models/item_modelo.dart';
 import 'package:verdureira/src/pages/widgtes_comuns/WidgetQuantidade.dart';
 import 'package:verdureira/src/services/ServicosUteis.dart';
 
-class Telaproduto extends StatelessWidget {
+class Telaproduto extends StatefulWidget {
   Telaproduto({super.key, required this.item});
 
   final ItemModelo item;
+
+  @override
+  State<Telaproduto> createState() => _TelaprodutoState();
+}
+
+class _TelaprodutoState extends State<Telaproduto> {
   final Servicosuteis servicosuteis = Servicosuteis();
+
+  int QuantidadeItemCarrinho = 1;
 
   @override
   Widget build(BuildContext context) {
@@ -22,8 +30,8 @@ class Telaproduto extends StatelessWidget {
               // Imagem principal com animação Hero
               Expanded(
                 child: Hero(
-                  tag: item.imagemUrl,
-                  child: Image.asset(item.imagemUrl),
+                  tag: widget.item.imagemUrl,
+                  child: Image.asset(widget.item.imagemUrl),
                 ),
               ),
 
@@ -47,12 +55,12 @@ class Telaproduto extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      // Nome e quantidade (sem alterações)
+                      
                       Row(
                         children: [
                           Expanded(
                             child: Text(
-                              item.nomeItem,
+                              widget.item.nomeItem,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
@@ -61,7 +69,15 @@ class Telaproduto extends StatelessWidget {
                               ),
                             ),
                           ),
-                         Widgetquantidade()
+                          Widgetquantidade(
+                            textoSufixo: widget.item.unidadeMedida,
+                            valor: QuantidadeItemCarrinho,
+                            resultado: (quantidade) {
+                              setState(() {
+                                QuantidadeItemCarrinho = quantidade;
+                              });
+                            },
+                          ),
                         ],
                       ),
 
@@ -69,7 +85,7 @@ class Telaproduto extends StatelessWidget {
 
                       // Preço
                       Text(
-                        servicosuteis.precoParamoeda(item.preco),
+                        servicosuteis.precoParamoeda(widget.item.preco),
                         style: TextStyle(
                           fontSize: 23,
                           fontWeight: FontWeight.bold,
@@ -83,7 +99,7 @@ class Telaproduto extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child: SingleChildScrollView(
                             child: Text(
-                              item.descricao,
+                              widget.item.descricao,
                               style: const TextStyle(height: 1.5),
                             ),
                           ),
@@ -92,7 +108,7 @@ class Telaproduto extends StatelessWidget {
 
                       // Botão "Adicionar ao carrinho"
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 20), 
+                        padding: const EdgeInsets.only(bottom: 20),
                         child: SizedBox(
                           height: 55,
                           child: ElevatedButton.icon(
@@ -131,7 +147,7 @@ class Telaproduto extends StatelessWidget {
           // Botão de voltar
           Positioned(
             left: 12,
-            top: 35, 
+            top: 35,
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white.withOpacity(0.9),

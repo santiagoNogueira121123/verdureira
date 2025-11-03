@@ -2,7 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:verdureira/src/config/CoresCustomizadas.dart';
 
 class Widgetquantidade extends StatelessWidget {
-  const Widgetquantidade({super.key});
+  final int valor;
+  final textoSufixo;
+  final Function(int quantidade) resultado;
+  final bool removovivel;
+
+  const Widgetquantidade({
+    super.key,
+    required this.valor,
+    required this.textoSufixo,
+    required this.resultado,
+    this.removovivel = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,28 +31,37 @@ class Widgetquantidade extends StatelessWidget {
         ],
       ),
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
+          //botão diminuir
           _WidgetQuantidade(
-            data: Icons.remove,
-            cor: Colors.grey,
-            pressionado: () {},
+            
+            data: !removovivel || valor >1 ? Icons.remove : Icons.delete_forever,
+            cor:  !removovivel || valor > 1 ? Colors.grey : Colors.red,
+            
+            pressionado: () {
+              if (valor == 1 && !removovivel) return; // impede ir abaixo de 1
+              int resultadoContagem = valor - 1;
+              resultado(resultadoContagem);
+            },
           ),
 
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 6),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6),
             child: Text(
-              '1kg',
-              style: TextStyle(
-                fontSize: 15, 
-                fontWeight: FontWeight.bold
-                ),
+              '$valor$textoSufixo',
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
             ),
           ),
 
+          // Botão adicionar
           _WidgetQuantidade(
             data: Icons.add,
             cor: Corescustomizadas.corCustomizadaComplementar,
-            pressionado: () {},
+            pressionado: () {
+              int resultadoContagem = valor + 1;
+              resultado(resultadoContagem);
+            },
           ),
         ],
       ),

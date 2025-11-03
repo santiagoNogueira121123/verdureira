@@ -1,3 +1,4 @@
+import 'package:verdureira/src/models/ItensCarrinhoModel.dart';
 import 'package:verdureira/src/models/item_modelo.dart';
 
 ItemModelo maca = ItemModelo(
@@ -14,7 +15,8 @@ ItemModelo uva = ItemModelo(
   imagemUrl: "assets/frutas/grape.png",
   preco: 8.0,
   unidadeMedida: "KG",
-  descricao: "A melhor uva da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
+  descricao:
+      "A melhor uva da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
 );
 
 ItemModelo pera = ItemModelo(
@@ -22,7 +24,8 @@ ItemModelo pera = ItemModelo(
   imagemUrl: "assets/frutas/guava.png",
   preco: 10.0,
   unidadeMedida: "KG",
-  descricao: "A melhor goiaba da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
+  descricao:
+      "A melhor goiaba da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
 );
 
 ItemModelo kiwi = ItemModelo(
@@ -30,7 +33,8 @@ ItemModelo kiwi = ItemModelo(
   imagemUrl: "assets/frutas/kiwi.png",
   preco: 6.5,
   unidadeMedida: "KG",
-  descricao: "O melhor kiwi da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
+  descricao:
+      "O melhor kiwi da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
 );
 
 ItemModelo manga = ItemModelo(
@@ -38,7 +42,8 @@ ItemModelo manga = ItemModelo(
   imagemUrl: "assets/frutas/mango.png",
   preco: 7.0,
   unidadeMedida: "KG",
-  descricao: "A melhor manga da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
+  descricao:
+      "A melhor manga da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
 );
 
 ItemModelo mamao = ItemModelo(
@@ -46,7 +51,8 @@ ItemModelo mamao = ItemModelo(
   imagemUrl: "assets/frutas/papaya.png",
   preco: 6.0,
   unidadeMedida: "KG",
-  descricao: "O melhor mamão da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
+  descricao:
+      "O melhor mamão da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
 );
 
 List<ItemModelo> itens = [maca, uva, pera, kiwi, manga, mamao];
@@ -57,4 +63,19 @@ List<String> categorias = [
   'Verduras',
   'Temperos',
   'Cereais',
+];
+
+List<ItenscarrinhoModel> itensCarrinho = [
+  ItenscarrinhoModel(
+    itemModelo: maca, 
+    quantidade: 1,
+    ),
+  ItenscarrinhoModel(
+    itemModelo: manga, 
+    quantidade: 2,
+    ),
+  ItenscarrinhoModel(
+    itemModelo: uva, 
+    quantidade: 3,
+    ),
 ];

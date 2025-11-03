@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:verdureira/src/pages/auth/TelaLogin.dart';
+import 'package:verdureira/src/pages/carrinho/TelaCarrinho.dart';
 import 'package:verdureira/src/pages/home/Tela_inicial.dart';
 
 void main() {
   runApp(const MyApp());
 }
-
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -17,10 +17,10 @@ class MyApp extends StatelessWidget {
       title: 'Flutter Demo',
       theme: ThemeData(
         primarySwatch: Colors.green,
-        scaffoldBackgroundColor: Colors.white.withAlpha(190)
+        scaffoldBackgroundColor: Colors.white.withAlpha(190),
       ),
       debugShowCheckedModeBanner: false,
-      home: const TelaInicial()
+      home: const TelaLogin(),
     );
   }
 }
