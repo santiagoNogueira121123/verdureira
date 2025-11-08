@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:verdureira/src/pages/carrinho/TelaCarrinho.dart';
 import 'package:verdureira/src/pages/home/Tela_inicial.dart';
+import 'package:verdureira/src/pages/perfil/TelaPerfil.dart';
 
 class Telabase extends StatefulWidget {
   const Telabase({super.key});
@@ -21,9 +22,9 @@ class _TelabaseState extends State<Telabase> {
         physics: NeverScrollableScrollPhysics(),
         children: [
           const TelaInicial(),
-          Telacarrinho(),
-          Container(color: Colors.blue),
+          const Telacarrinho(),
           Container(color: Colors.purple),
+          const Telaperfil(),
         ],
       ),
 

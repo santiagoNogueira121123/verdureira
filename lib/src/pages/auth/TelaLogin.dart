@@ -2,7 +2,7 @@ import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:verdureira/src/pages/auth/TelaCadastro.dart';
 import 'package:verdureira/src/pages/base/TelaBase.dart';
-import 'package:verdureira/src/pages/home/components/CampoDeTextoCustomizado.dart';
+import 'package:verdureira/src/pages/widgtes_comuns/CampoDeTextoCustomizado.dart';
 import 'package:verdureira/src/config/CoresCustomizadas.dart';
 
 

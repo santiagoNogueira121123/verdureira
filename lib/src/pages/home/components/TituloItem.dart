@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:verdureira/src/config/CoresCustomizadas.dart';
-import 'package:verdureira/src/models/item_modelo.dart';
+import 'package:verdureira/src/models/Item_modelo.dart';
 import 'package:verdureira/src/pages/produtos/TelaProduto.dart';
 import 'package:verdureira/src/services/ServicosUteis.dart';
 

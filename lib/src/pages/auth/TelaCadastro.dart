@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:verdureira/src/pages/home/components/CampoDeTextoCustomizado.dart';
+import 'package:verdureira/src/pages/widgtes_comuns/CampoDeTextoCustomizado.dart';
 
 class Telacadastro extends StatelessWidget {
   Telacadastro({super.key});

@@ -1,4 +1,4 @@
-import 'package:verdureira/src/models/item_modelo.dart';
+import 'package:verdureira/src/models/Item_modelo.dart';
 
 class ItenscarrinhoModel {
   ItemModelo itemModelo;

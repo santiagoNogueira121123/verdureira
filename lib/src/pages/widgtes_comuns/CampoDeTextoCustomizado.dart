@@ -6,6 +6,8 @@ class Campodetextocustomizado extends StatefulWidget {
   final String label;
   final bool secreto;
   final List<TextInputFormatter>? inputFormatters;
+  final String? valorInicial;
+  final bool somenteLeitura;
 
   const Campodetextocustomizado({
     super.key,
@@ -13,6 +15,8 @@ class Campodetextocustomizado extends StatefulWidget {
     required this.label,
     this.secreto = false,
     this.inputFormatters,
+    this.valorInicial,
+    this.somenteLeitura = false,
   });
 
   @override
@@ -35,6 +39,8 @@ class _CampodetextocustomizadoState extends State<Campodetextocustomizado> {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: TextFormField(
+        readOnly: widget.somenteLeitura,
+        initialValue: widget.valorInicial,
         inputFormatters: widget.inputFormatters,
         obscureText: visivel,
         decoration: InputDecoration(
