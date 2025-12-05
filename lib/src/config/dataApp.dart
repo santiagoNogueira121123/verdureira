@@ -1,5 +1,5 @@
 import 'package:verdureira/src/models/ItensCarrinhoModel.dart';
-import 'package:verdureira/src/models/Pedido_modelo.dart';
+import 'package:verdureira/src/models/PedidoModelo.dart';
 import 'package:verdureira/src/models/item_modelo.dart';
 import 'package:verdureira/src/models/UsuarioModelo.dart';
 
@@ -84,8 +84,8 @@ Usuariomodelo usuariomodelo = Usuariomodelo(
 List<PedidoModelo> pedidos = [
   PedidoModelo(
     idPedido: "12345",
-    status: "pendente",
-    criarDataHora: DateTime.parse('2021-06-18 15:00:58.470'),
+    status: "pagamento_pendente",
+    criarDataHora: DateTime.parse('2021-06-25 16:00:00.00'),
     dataVencimento: DateTime.parse('2021-06-18 16:00:58.470'),
     itens: [ItenscarrinhoModel(itemModelo: maca, quantidade:2), ItenscarrinhoModel(itemModelo: manga, quantidade: 2)],
 
@@ -93,14 +93,14 @@ List<PedidoModelo> pedidos = [
     totalPedido: 25,
   ),
   PedidoModelo(
-    idPedido: "12345",
-    status: "reembolso",
-    criarDataHora: DateTime.parse('2021-06-18 15:00:58.470'),
-    dataVencimento: DateTime.parse('2021-06-18 16:00:58.470'),
+    idPedido: "67890100",
+    status: "enviado",
+    criarDataHora: DateTime.parse('2022-06-18 15:00:58.470'),
+    dataVencimento: DateTime.parse('2022-06-20 16:00:58.470'),
     itens: [ItenscarrinhoModel(itemModelo: maca, quantidade:2), ItenscarrinhoModel(itemModelo: manga, quantidade: 2)],
 
     copiaCola: "abc12345",
     totalPedido: 25,
   ),
-
+  
 ];

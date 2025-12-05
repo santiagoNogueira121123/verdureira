@@ -6,11 +6,11 @@ class StatusPedidosWidget extends StatelessWidget {
   final bool expirado;
 
   final Map<String, int> todosStatus = <String, int>{
-    'pedidoConfirmado': 1,
-    'reembolso': 2,
-    'PagamentoExpirado': 3,
-    'pago  ': 4,
-    'entregue': 5,
+    'pagamento_pendente': 0,
+    'estonado': 1,
+    'preprarando_compra': 2,
+    'enviado': 3,
+    'entregue': 4,
   };
 
   int get statusAtual => todosStatus[status]!;
@@ -26,33 +26,52 @@ class StatusPedidosWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _statusDot(
-          ativo: true, 
-          titulo: "pedido confirmado"
-          ),
+        //status pago/confirmado
+        const _statusDot(ativo: true, titulo: "pedido confirmado"),
 
         const _DivisorCustomizado(),
 
-        if (statusAtual == 2) ...[
+        //status estornado
+        if (statusAtual == 1) ...[
           const _statusDot(
-            ativo: true, 
+            ativo: true,
             titulo: "Valor Estornado",
-            backgroundColor: Colors.orange
-            ),
-      ],  
-      ]
+            backgroundColor: Colors.orange,
+          ),
+
+          //status expirado
+        ] else if (expirado) ...[
+          const _statusDot(
+            ativo: true,
+            titulo: "pix expirado",
+            backgroundColor: Colors.red,
+          ),
+        ] else ...[
+          _statusDot(ativo: status == 2, titulo: "aguardando pagamento"),
+        ],
+
+        const _DivisorCustomizado(),
+
+        _statusDot(ativo: statusAtual == 3, titulo: "pedido enviado"),
+        const _DivisorCustomizado(),
+
+        _statusDot(ativo: statusAtual == 4, titulo: "pedido entregue"),
+      ],
+      
     );
   }
 }
 
 class _DivisorCustomizado extends StatelessWidget {
-  const _DivisorCustomizado({super.key});
+  final bool ativo;
+
+  const _DivisorCustomizado({super.key, this.ativo = false});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      height: 10,
+      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
+      height: 20,
       width: 2,
       color: Colors.grey.shade300,
     );
@@ -64,8 +83,12 @@ class _statusDot extends StatelessWidget {
   final String titulo;
   final Color? backgroundColor;
 
-  const _statusDot({Key? key, required this.ativo, required this.titulo,   this.backgroundColor})
-    : super(key: key);
+  const _statusDot({
+    Key? key,
+    required this.ativo,
+    required this.titulo,
+    this.backgroundColor,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +105,8 @@ class _statusDot extends StatelessWidget {
               color: Corescustomizadas.corCustomizadaComplementar,
             ),
             color: ativo
-                ? backgroundColor ?? Corescustomizadas.corCustomizadaComplementar
+                ? backgroundColor ??
+                      Corescustomizadas.corCustomizadaComplementar
                 : Colors.transparent,
           ),
           child: ativo

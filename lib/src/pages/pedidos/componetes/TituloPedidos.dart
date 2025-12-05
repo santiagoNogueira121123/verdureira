@@ -2,8 +2,8 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:verdureira/src/models/ItensCarrinhoModel.dart';
-import 'package:verdureira/src/models/Pedido_modelo.dart';
-import 'package:verdureira/src/pages/pedidos/componetes/Status_pedidos_widget.dart';
+import 'package:verdureira/src/models/PedidoModelo.dart';
+import 'package:verdureira/src/pages/pedidos/componetes/StatusPedidosWidget.dart';
 import 'package:verdureira/src/services/ServicosUteis.dart';
 
 class TituloPedidos extends StatelessWidget {
@@ -33,30 +33,32 @@ class TituloPedidos extends StatelessWidget {
           ),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           children: [
-            SizedBox(
-              height: 150,
+            IntrinsicHeight(
               child: Row(
                 children: [
                   //lista de produtos
                   Expanded(
                     flex: 4,
-                    child: ListView(
-                      children: pedidos.itens.map((item) {
-                        return _tituloPedidoWidget(
-                          servicosUteis: servicosUteis,
-                          ItemPedido: item,
-                        );
-                      }).toList(),
+                    child: SizedBox(
+                      height: 150,
+                      child: ListView(
+                        children: pedidos.itens.map((item) {
+                          return _tituloPedidoWidget(
+                            servicosUteis: servicosUteis,
+                            ItemPedido: item,
+                          );
+                        }).toList(),
+                      ),
                     ),
                   ),
-
+              
                   //divisao
                   VerticalDivider(
                     color: Colors.grey.shade300,
                     thickness: 2,
                     width: 8,
                   ),
-
+              
                   //status do pedido
                   Expanded(
                     flex: 2,
@@ -68,6 +70,46 @@ class TituloPedidos extends StatelessWidget {
                 ],
               ),
             ),
+          
+          const SizedBox(height: 10,),
+
+          
+          
+     //total - Alinhado à Esquerda usando Row + MainAxisAlignment.start
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start, // Alinha à esquerda
+              children: [
+                Text.rich(
+                  TextSpan(
+                    style: const TextStyle(
+                      fontSize: 20,
+                    ),
+                      children:[
+                    const    TextSpan(text: "Total: ", style:   TextStyle(
+                          fontWeight: FontWeight.bold,
+                        )
+                        ),
+                      TextSpan(text: servicosUteis.precoParamoeda(pedidos.totalPedido) )
+                      ]
+                  ),
+                ),
+              ],
+            ),
+          
+
+    Visibility(
+      visible: pedidos.status == "pagamento_pendente'",
+      child: ElevatedButton.icon(
+      style: ElevatedButton.styleFrom(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+        ),
+        onPressed: () {},
+        icon: const Icon(Icons.pix), 
+        label: const Text('Ver QR Code Pix'),
+      ),
+    ),
           ],
         ),
       ),

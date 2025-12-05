@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:verdureira/src/pages/auth/TelaLogin.dart';
 import 'package:verdureira/src/pages/carrinho/TelaCarrinho.dart';
-import 'package:verdureira/src/pages/home/Tela_inicial.dart';
+import 'package:verdureira/src/pages/home/TelaInicial.dart';
 import 'package:verdureira/src/pages/pedidos/TelaPedidos.dart';
 
 void main() {
@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: Colors.white.withAlpha(190),
       ),
       debugShowCheckedModeBanner: false,
-      home: const  Telapedidos(),
+      home: const  TelaLogin(),
     );
   }
 }

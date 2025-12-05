@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:verdureira/src/pages/carrinho/TelaCarrinho.dart';
-import 'package:verdureira/src/pages/home/Tela_inicial.dart';
+import 'package:verdureira/src/pages/home/TelaInicial.dart';
 import 'package:verdureira/src/pages/pedidos/TelaPedidos.dart';
 import 'package:verdureira/src/pages/perfil/TelaPerfil.dart';
 
