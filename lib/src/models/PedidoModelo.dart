@@ -7,7 +7,10 @@ class PedidoModelo {
   DateTime dataVencimento;
   List<ItenscarrinhoModel> itens;
   String copiaCola;
-  double totalPedido;
+
+  double get totalPedido {
+    return itens.fold(0.0, (sum, itens) => sum + itens.precoTotal());
+  }
 
   PedidoModelo({
     required this.idPedido,
@@ -16,6 +19,5 @@ class PedidoModelo {
     required this.dataVencimento,
     required this.itens,
     required this.copiaCola,
-    required this.totalPedido,
   });
 }

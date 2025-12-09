@@ -48,16 +48,16 @@ ItemModelo manga = ItemModelo(
       "A melhor manga da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
 );
 
-ItemModelo mamao = ItemModelo(
-  nomeItem: "Mamão",
-  imagemUrl: "assets/frutas/papaya.png",
+ItemModelo caju = ItemModelo(
+  nomeItem: "caju",
+  imagemUrl: "assets/frutas/caju.png",
   preco: 6.0,
   unidadeMedida: "KG",
   descricao:
-      "O melhor mamão da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
+      "O melhor caju da região e que conta com o melhor preço de qualquer quitanda. Este item conta com vitaminas essenciais para o fortalecimento corporal, resultando em uma vida saudável.",
 );
 
-List<ItemModelo> itens = [maca, uva, goiaba, kiwi, manga, mamao];
+List<ItemModelo> itens = [maca, uva, goiaba, kiwi, manga, caju];
 
 List<String> categorias = [
   'Frutas',
@@ -83,24 +83,27 @@ Usuariomodelo usuariomodelo = Usuariomodelo(
 
 List<PedidoModelo> pedidos = [
   PedidoModelo(
-    idPedido: "12345",
+    idPedido: "20251203",
     status: "pagamento_pendente",
-    criarDataHora: DateTime.parse('2021-06-25 16:00:00.00'),
-    dataVencimento: DateTime.parse('2021-06-18 16:00:58.470'),
+    criarDataHora: DateTime.parse('2025-12-12 16:00:00.00'),
+    dataVencimento: DateTime.parse('2025-12-13 18:00:00.0'),
     itens: [ItenscarrinhoModel(itemModelo: maca, quantidade:2), ItenscarrinhoModel(itemModelo: manga, quantidade: 2)],
-
     copiaCola: "abc12345",
-    totalPedido: 25,
   ),
   PedidoModelo(
-    idPedido: "67890100",
+    idPedido: "20251205",
     status: "enviado",
-    criarDataHora: DateTime.parse('2022-06-18 15:00:58.470'),
-    dataVencimento: DateTime.parse('2022-06-20 16:00:58.470'),
-    itens: [ItenscarrinhoModel(itemModelo: maca, quantidade:2), ItenscarrinhoModel(itemModelo: manga, quantidade: 2)],
-
+    criarDataHora: DateTime.parse('2025-12-20 15:00:00.00'),
+    dataVencimento: DateTime.parse('2025-12-22 17:00:00.00'),
+    itens: [ItenscarrinhoModel(itemModelo: uva, quantidade:2), ItenscarrinhoModel(itemModelo: kiwi, quantidade: 3)],
     copiaCola: "abc12345",
-    totalPedido: 25,
   ),
-  
+   PedidoModelo(
+    idPedido: "20250712",
+    status: "estonado",
+    criarDataHora: DateTime.parse('2025-12-18 12:00:00.00'),
+    dataVencimento: DateTime.parse('2025-12-18 14:00:00.00'),
+    itens: [ItenscarrinhoModel(itemModelo: caju, quantidade:2), ItenscarrinhoModel(itemModelo: goiaba, quantidade: 3)],
+    copiaCola: "abc12345",
+  ),
 ];

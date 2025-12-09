@@ -1,9 +1,12 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:verdureira/src/config/CoresCustomizadas.dart';
+import 'package:verdureira/src/config/dataApp.dart';
 import 'package:verdureira/src/models/ItensCarrinhoModel.dart';
 import 'package:verdureira/src/models/PedidoModelo.dart';
 import 'package:verdureira/src/pages/pedidos/componetes/StatusPedidosWidget.dart';
+import 'package:verdureira/src/pages/widgtes_comuns/janelaPagamento.dart';
 import 'package:verdureira/src/services/ServicosUteis.dart';
 
 class TituloPedidos extends StatelessWidget {
@@ -15,7 +18,7 @@ class TituloPedidos extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadiusGeometry.circular(20),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
@@ -27,11 +30,12 @@ class TituloPedidos extends StatelessWidget {
               Text("pedido: ${pedidos.idPedido}"),
               Text(
                 servicosUteis.formatarDataHora(pedidos.criarDataHora),
-                style: TextStyle(fontSize: 12, color: Colors.black),
+                style: const TextStyle(fontSize: 12, color: Colors.black),
               ),
             ],
           ),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          expandedCrossAxisAlignment: CrossAxisAlignment.stretch, 
           children: [
             IntrinsicHeight(
               child: Row(
@@ -42,6 +46,7 @@ class TituloPedidos extends StatelessWidget {
                     child: SizedBox(
                       height: 150,
                       child: ListView(
+                        // Adicionar shrinkWrap: true é bom se este ListView não tiver rolagem
                         children: pedidos.itens.map((item) {
                           return _tituloPedidoWidget(
                             servicosUteis: servicosUteis,
@@ -51,14 +56,14 @@ class TituloPedidos extends StatelessWidget {
                       ),
                     ),
                   ),
-              
+
                   //divisao
                   VerticalDivider(
                     color: Colors.grey.shade300,
                     thickness: 2,
                     width: 8,
                   ),
-              
+
                   //status do pedido
                   Expanded(
                     flex: 2,
@@ -70,46 +75,56 @@ class TituloPedidos extends StatelessWidget {
                 ],
               ),
             ),
-          
-          const SizedBox(height: 10,),
 
-          
-          
-     //total - Alinhado à Esquerda usando Row + MainAxisAlignment.start
+
+            const SizedBox(height: 10),
+
+            // Total (Alinhado à Esquerda)
             Row(
-              mainAxisAlignment: MainAxisAlignment.start, // Alinha à esquerda
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text.rich(
                   TextSpan(
-                    style: const TextStyle(
-                      fontSize: 20,
-                    ),
-                      children:[
-                    const    TextSpan(text: "Total: ", style:   TextStyle(
-                          fontWeight: FontWeight.bold,
-                        )
-                        ),
-                      TextSpan(text: servicosUteis.precoParamoeda(pedidos.totalPedido) )
-                      ]
+                    style: const TextStyle(fontSize: 20),
+                    children: [
+                      const TextSpan(
+                        text: "Total: ",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      TextSpan(
+                        text: servicosUteis.precoParamoeda(pedidos.totalPedido),
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
-          
 
-    Visibility(
-      visible: pedidos.status == "pagamento_pendente'",
-      child: ElevatedButton.icon(
-      style: ElevatedButton.styleFrom(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
-        ),
-        onPressed: () {},
-        icon: const Icon(Icons.pix), 
-        label: const Text('Ver QR Code Pix'),
-      ),
-    ),
+            const SizedBox(height: 16),
+
+            Visibility(
+              visible: pedidos.status == "pagamento_pendente", 
+              child: ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(double.infinity, 40), 
+                  backgroundColor: Corescustomizadas.corCustomizadaComplementar,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                ),
+                onPressed: () {
+                  showDialog(
+                    context: context,
+                    builder: (_) {
+                      return Janelapagamento(pedido: pedidos,);
+                    },
+                  );
+                },
+                icon: const Icon(Icons.pix),
+                label: const Text('Ver QR Code Pix'),
+              ),
+            ),
           ],
         ),
       ),
@@ -133,10 +148,9 @@ class _tituloPedidoWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
-        // Adicione crossAxisAlignment.start para alinhar o topo se houver quebra de linha
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 1. Quantidade e Unidade (Compacto e Negrito)
+          // Quantidade e Unidade
           Text(
             '${ItemPedido.quantidade} ${ItemPedido.itemModelo.unidadeMedida}',
             style: const TextStyle(fontWeight: FontWeight.bold),
@@ -144,20 +158,12 @@ class _tituloPedidoWidget extends StatelessWidget {
 
           const SizedBox(width: 8),
 
-          // 2. Nome do Item (Expanded para usar o espaço central e quebrar a linha)
-          Expanded(
-            child: Text(
-              // Adicione um espaço entre a unidade e o nome, mas não dentro do Texto
-              ItemPedido.itemModelo.nomeItem,
-              // Tenta exibir o texto em uma linha, se não der, quebra a palavra
-              maxLines: 2, // Permite no máximo 2 linhas
-              // overflow: TextOverflow.visible é padrão, mas é bom garantir
-            ),
-          ),
+          // Nome do Item
+          Expanded(child: Text(ItemPedido.itemModelo.nomeItem, maxLines: 2)),
 
           const SizedBox(width: 8),
 
-          // 3. Preço Total (Fixo na direita)
+          // Preço Total
           Text(servicosUteis.precoParamoeda(ItemPedido.precoTotal())),
         ],
       ),

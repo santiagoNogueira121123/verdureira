@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:verdureira/src/config/CoresCustomizadas.dart';
 import 'package:verdureira/src/models/ItensCarrinhoModel.dart';
 import 'package:verdureira/src/pages/carrinho/components/TituloCarrinho.dart';
+import 'package:verdureira/src/pages/widgtes_comuns/janelaPagamento.dart';
 import 'package:verdureira/src/services/ServicosUteis.dart';
 import 'package:verdureira/src/config/dataApp.dart' as dataApp;
 
@@ -37,7 +38,6 @@ class _TelacarrinhoState extends State<Telacarrinho> {
       body: SafeArea(
         child: Column(
           children: [
-            // Parte superior do carrinho
             Expanded(
               child: ListView.builder(
                 itemCount: dataApp.itensCarrinho.length,
@@ -45,7 +45,7 @@ class _TelacarrinhoState extends State<Telacarrinho> {
                   return TituloCarrinho(
                     itemCarrinho: dataApp.itensCarrinho[index],
                     remover: removerItemCarrinho,
-                    atualizarTotal: (){
+                    atualizarTotal: () {
                       setState(() {});
                     },
                   );
@@ -53,7 +53,6 @@ class _TelacarrinhoState extends State<Telacarrinho> {
               ),
             ),
 
-            // Rodapé com total e botão
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(16),
@@ -95,8 +94,20 @@ class _TelacarrinhoState extends State<Telacarrinho> {
                             borderRadius: BorderRadius.circular(18),
                           ),
                         ),
-                        onPressed: () {
-                          confirmacaoPedido();
+
+                        onPressed: () async {
+                          final bool? resultado = await confirmacaoPedido();
+                          
+                          if (resultado ?? false) {
+                            showDialog(
+                              context: context,
+                              builder: (_) {
+                                return Janelapagamento(
+                                  pedido: dataApp.pedidos.first,
+                                );
+                              },
+                            );
+                          }
                         },
                         child: const Text(
                           'Concluir pedido',
@@ -141,7 +152,7 @@ class _TelacarrinhoState extends State<Telacarrinho> {
                 Navigator.of(context).pop(true);
               },
               child: const Text(
-                'Cloncluir pedido',
+                'Concluir pedido',
                 style: TextStyle(fontSize: 18),
               ),
             ),
